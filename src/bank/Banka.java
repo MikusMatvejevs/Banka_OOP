@@ -1,6 +1,7 @@
 package bank;
 
 import java.util.Random;
+import java.io.IOException;
 import java.util.ArrayList;
 import javax.swing.JOptionPane;
 
@@ -10,8 +11,32 @@ public class Banka {
 	// ========== main ========== // 
     public static void main(String[] args) {
 
-    	ArrayList<NorekinuKarte> cards = new ArrayList<>();
-    	Random random = new Random();
+
+		ArrayList<NorekinuKarte> cards = new ArrayList<>();
+		Random random = new Random();
+		
+		// Izveido šifrēšanas un datnes objektus
+		Sifresana sifresana = new Sifresana();
+		KarsuDatne karsuDatne = new KarsuDatne();
+		
+		// Ielādē iepriekš saglabātās kredītkartes
+		try {
+		
+		    cards = karsuDatne.ieladet(sifresana);
+		
+		} catch (Exception e) {
+		
+		    JOptionPane.showMessageDialog(
+		        null,
+		        "Neizdevās ielādēt kredītkartes!\n"
+		        + e.getMessage(),
+		        "Kļūda!",
+		        JOptionPane.ERROR_MESSAGE
+		    );
+		
+		    return;
+		}
+
 
     	Bankomats bankomats = new Bankomats();
 
@@ -51,7 +76,6 @@ public class Banka {
                     if (owner != null && !owner.trim().isEmpty()) {
 
                         String number = "" + (random.nextInt(9) + 1);
-                        int x = 0;
                         for (int i = 0; i < 15; i++) {
                             number += random.nextInt(10);
                         }// i < 16
@@ -189,10 +213,10 @@ public class Banka {
                 }// case 1 - izveidot kredītkarti
                 
                 case 2: {
-                    String cardNumber = JOptionPane.showInputDialog(
-                        null,
-                        "Ievadiet savas numuru:"
-                    );
+                	String cardNumber = JOptionPane.showInputDialog(
+	        		    null,
+	        		    "Ievadiet īpašnieka numuru (piem., LV12345):"
+                	);
 
                     if (cardNumber != null && !cardNumber.trim().isEmpty()) {
                     	boolean found = false;
@@ -214,81 +238,269 @@ public class Banka {
                             		JOptionPane.showMessageDialog(null, "Nederīgi dati vai datu ievade!", "Kļūda!", JOptionPane.ERROR_MESSAGE);
                             		break;
                             	}// if cardPIN1 == cards.get(i).getPIN1()
-                                do {
-                                String[] optionsKarte = {
-                                        "Uzkrāta nauda",
-                                        "Pin kods",
-                                        "Bloķet", 
-                                        "Atriezties"
-                                    };
-                                
-                                choiceKarte = JOptionPane.showOptionDialog(
-                                        null,
-                                        "Sveicināts, " + cards.get(i).getOwner(),
-                                        "Banka",
-                                        JOptionPane.DEFAULT_OPTION,
-                                        JOptionPane.INFORMATION_MESSAGE,
-                                        null,
-                                        optionsKarte,
-                                        optionsKarte[0]
-                                    );
-                                
-                                if(choiceKarte == -1) {
-                                	choiceKarte = 3;
-                                }// if choiceKarte == -1 (cancel)
-                                	      
-                                switch(choiceKarte) {
-                                case 0:{
-                                	JOptionPane.showMessageDialog(null, "Kartes atlikums: " + cards.get(i).getBalance() + " EUR");
-                                	break;
-                                }// case 0 - Uzkrāta nauda
-                                case 1:{
-                                	String cardPIN2 = JOptionPane.showInputDialog(null, "Ievadiet savas kartes PIN2:");
-                                	if(cardPIN2 == null) {
-                                		break;
-                                    }// if cardPIN2 == null (cancel)
-                                	
-                                	if(cardPIN2.equals(cards.get(i).getPIN2())) {
-                                		JOptionPane.showMessageDialog(null, "Kartes pin kods: " + cards.get(i).getpinKarte());
-                                		break;
-                                	}// if cardPIN2 == cards.get(i).getPIN2()
-                                	JOptionPane.showMessageDialog(null, "Nederīgi dati vai datu ievade!", "Kļūda!", JOptionPane.ERROR_MESSAGE);
-                                	break;
-                                	}// case 1 - Pin kods
-                                case 2:{
-                                	String cardPIN2 = (String) JOptionPane.showInputDialog(null, "Ievadiet savas kartes PIN2:");
-                                	if(cardPIN2 == null) {
-                                		break;
-                                    }// if cardPIN2 == null (cancel)
-                                	
-                                	if(cardPIN2.equals(cards.get(i).getPIN2())) {
-                                		String[] JaNe = {"Ja", "Ne"};
-                                        
-                                		jane = JOptionPane.showOptionDialog(
-                                                null,
-                                                "Vai Jūs gribat nobloķet karti?",
-                                                "",
-                                                JOptionPane.DEFAULT_OPTION,
-                                                JOptionPane.INFORMATION_MESSAGE,
-                                                null,
-                                                JaNe,
-                                                JaNe[0]
-                                            );
-                                		if(jane == 0) {
-                                			JOptionPane.showMessageDialog(null, "Jūsu karte veiksmīgi nobloķēta!", "", JOptionPane.INFORMATION_MESSAGE);
-                                			cards.get(i).cardBlock();
-                                			break;
-                                		}
-                                		break;
-                                	}// if cardPIN2 == cards.get(i).getPIN2()
-                                	JOptionPane.showMessageDialog(null, "Nederīgi dati vai datu ievade!", "Kļūda!", JOptionPane.ERROR_MESSAGE);
-                                	break;
-                                }// case 2 - Bloķet
-                                case 3: break;
-                                }// switch "choicerKarte"
-                                
-                                }while(choiceKarte != 3); // do...while{}
-                             
+
+								do {
+								
+								    String[] optionsKarte = {
+								        "Apskatīt atlikumu",
+								        "Iemaksāt naudu",
+								        "Izņemt naudu",
+								        "Apskatīt PIN kodu",
+								        "Bloķēt karti",
+								        "Atgriezties"
+								    };
+								
+								    choiceKarte = JOptionPane.showOptionDialog(
+								        null,
+								        "Sveicināts, " + cards.get(i).getOwner(),
+								        "Banka",
+								        JOptionPane.DEFAULT_OPTION,
+								        JOptionPane.INFORMATION_MESSAGE,
+								        null,
+								        optionsKarte,
+								        optionsKarte[0]
+								    );
+								
+								    if (choiceKarte == -1) {
+								        choiceKarte = 5;
+								    }
+								
+								    switch (choiceKarte) {
+								
+								        // ========== Apskatīt atlikumu ========== //
+								        case 0: {
+								
+								            JOptionPane.showMessageDialog(
+								                null,
+								                "Kartes atlikums: "
+								                + cards.get(i).getBalance() + " EUR"
+								            );
+								
+								            break;
+								        }
+								
+								        // ========== Iemaksāt naudu ========== //
+								        case 1: {
+								
+								            String ievade = JOptionPane.showInputDialog(
+								                null,
+								                "Cik EUR vēlaties iemaksāt?"
+								            );
+								
+								            if (ievade == null) {
+								                break;
+								            }
+								
+								            double summa;
+								
+								            try {
+								                summa = Double.parseDouble(
+								                    ievade.trim().replace(",", ".")
+								                );
+								            } catch (NumberFormatException e) {
+								
+								                JOptionPane.showMessageDialog(
+								                    null,
+								                    "Nederīga summa!",
+								                    "Kļūda!",
+								                    JOptionPane.ERROR_MESSAGE
+								                );
+								
+								                break;
+								            }
+								
+								            if (!Double.isFinite(summa) || summa <= 0) {
+								
+								                JOptionPane.showMessageDialog(
+								                    null,
+								                    "Summai jābūt lielākai par 0!",
+								                    "Kļūda!",
+								                    JOptionPane.ERROR_MESSAGE
+								                );
+								
+								                break;
+								            }
+								
+								            bankomats.deposit(cards.get(i), summa);
+								
+								            JOptionPane.showMessageDialog(
+								                null,
+								                "Nauda veiksmīgi iemaksāta!\n"
+								                + "Jaunais atlikums: "
+								                + cards.get(i).getBalance() + " EUR"
+								            );
+								
+								            break;
+								        }
+								
+								        // ========== Izņemt naudu ========== //
+								        case 2: {
+								
+								            String ievade = JOptionPane.showInputDialog(
+								                null,
+								                "Cik EUR vēlaties izņemt?"
+								            );
+								
+								            if (ievade == null) {
+								                break;
+								            }
+								
+								            double summa;
+								
+								            try {
+								                summa = Double.parseDouble(
+								                    ievade.trim().replace(",", ".")
+								                );
+								            } catch (NumberFormatException e) {
+								
+								                JOptionPane.showMessageDialog(
+								                    null,
+								                    "Nederīga summa!",
+								                    "Kļūda!",
+								                    JOptionPane.ERROR_MESSAGE
+								                );
+								
+								                break;
+								            }
+								
+								            if (!Double.isFinite(summa) || summa <= 0) {
+								
+								                JOptionPane.showMessageDialog(
+								                    null,
+								                    "Summai jābūt lielākai par 0!",
+								                    "Kļūda!",
+								                    JOptionPane.ERROR_MESSAGE
+								                );
+								
+								                break;
+								            }
+								
+								            boolean izdevas = bankomats.withdraw(
+								                cards.get(i),
+								                summa
+								            );
+								
+								            if (izdevas) {
+								
+								                String rezultats =
+								                    "Nauda veiksmīgi izņemta!\n"
+								                    + "Atlikums: "
+								                    + cards.get(i).getBalance() + " EUR";
+								
+								                if (cards.get(i) instanceof Kreditkarte) {
+								
+								                    Kreditkarte kk = (Kreditkarte) cards.get(i);
+								
+								                    rezultats +=
+								                        "\nAtlikušais kredītlimits: "
+								                        + kk.getKreditLimits() + " EUR";
+								                }
+								
+								                JOptionPane.showMessageDialog(
+								                    null,
+								                    rezultats
+								                );
+								            }
+								
+								            break;
+								        }
+								
+								        // ========== Apskatīt PIN kodu ========== //
+								        case 3: {
+								
+								            String cardPIN2 = JOptionPane.showInputDialog(
+								                null,
+								                "Ievadiet savas kartes PIN2:"
+								            );
+								
+								            if (cardPIN2 == null) {
+								                break;
+								            }
+								
+								            if (cardPIN2.equals(cards.get(i).getPIN2())) {
+								
+								                JOptionPane.showMessageDialog(
+								                    null,
+								                    "Kartes PIN kods: "
+								                    + cards.get(i).getpinKarte()
+								                );
+								
+								            } else {
+								
+								                JOptionPane.showMessageDialog(
+								                    null,
+								                    "Nederīgi dati vai datu ievade!",
+								                    "Kļūda!",
+								                    JOptionPane.ERROR_MESSAGE
+								                );
+								            }
+								
+								            break;
+								        }
+								
+								        // ========== Bloķēt karti ========== //
+								        case 4: {
+								
+								            String cardPIN2 = JOptionPane.showInputDialog(
+								                null,
+								                "Ievadiet savas kartes PIN2:"
+								            );
+								
+								            if (cardPIN2 == null) {
+								                break;
+								            }
+								
+								            if (cardPIN2.equals(cards.get(i).getPIN2())) {
+								
+								                String[] JaNe = {"Jā", "Nē"};
+								
+								                jane = JOptionPane.showOptionDialog(
+								                    null,
+								                    "Vai Jūs gribat nobloķēt karti?",
+								                    "",
+								                    JOptionPane.DEFAULT_OPTION,
+								                    JOptionPane.INFORMATION_MESSAGE,
+								                    null,
+								                    JaNe,
+								                    JaNe[0]
+								                );
+								
+								                if (jane == 0) {
+								
+								                    cards.get(i).cardBlock();
+								
+								                    JOptionPane.showMessageDialog(
+								                        null,
+								                        "Jūsu karte veiksmīgi nobloķēta!",
+								                        "",
+								                        JOptionPane.INFORMATION_MESSAGE
+								                    );
+								
+								                    choiceKarte = 5;
+								                }
+								
+								            } else {
+								
+								                JOptionPane.showMessageDialog(
+								                    null,
+								                    "Nederīgi dati vai datu ievade!",
+								                    "Kļūda!",
+								                    JOptionPane.ERROR_MESSAGE
+								                );
+								            }
+								
+								            break;
+								        }
+								
+								        // ========== Atgriezties ========== //
+								        case 5: {
+								            break;
+								        }
+								
+								    }// switch choiceKarte
+								
+								} while (choiceKarte != 5);
+
                                 break;
                             }// if cards.get(i).getNumber().equals(cardNumber.trim())
                         }// i < cards.size()
@@ -299,7 +511,7 @@ public class Banka {
                     }// if cardNumber != null && !cardNumber.trim().isEmpty()
 
                     break;
-                }// case 2 - kartes metodes
+                }// case 2 - kartes metodeschoicekarte
                 
                 // ========== apskatīt kartes ========== //
                 case 3: {
@@ -405,6 +617,23 @@ public class Banka {
                     break;
                 }
             }// switch "choice" - main menu
+
+	         // Automātiski saglabā kredītkartes datnē
+	         try {
+	
+	             karsuDatne.saglabat(cards, sifresana);
+	
+	         } catch (IOException e) {
+	
+	             JOptionPane.showMessageDialog(
+	                 null,
+	                 "Neizdevās saglabāt kredītkartes!\n"
+	                 + e.getMessage(),
+	                 "Saglabāšanas kļūda!",
+	                 JOptionPane.ERROR_MESSAGE
+	             );
+	         }
+
         }while (choice != 5 && choice != -1); // do...while{}
     }// main
   }// class
