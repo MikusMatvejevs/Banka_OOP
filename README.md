@@ -2,6 +2,8 @@
 
 Šis ir Java OOP projekts, kurā izveidota vienkārša bankas programma.
 
+![description]([https://site.com/image.png](https://i.pinimg.com/736x/7e/67/85/7e678560a059ce7125c173b5a36c3928.jpg))
+
 ## Programmas iespējas
 
 - Izveidot norēķinu karti un kredītkarti.
