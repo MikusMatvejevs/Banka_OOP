@@ -23,7 +23,8 @@ public class Banka {
                 "Pieslēgties ar esošu karti",
                 "Apskatīt kartes",
                 "Dzēst karti",
-                "Iziet"
+                "Iziet",
+                "Slepenais",
             };
 
             choice = JOptionPane.showOptionDialog(
@@ -387,6 +388,20 @@ public class Banka {
                     );
                     break;
                 }// case 5 - iziet
+                case 6: {
+                    String slepenaisKods = JOptionPane.showInputDialog(
+                        null,
+                        "Ievadiet slepeno piekļuves kodu:",
+                        "Slepenā komanda",
+                        JOptionPane.PLAIN_MESSAGE
+                    );
+                    if ("HACK1337".equals(slepenaisKods)) {
+                        SlepenaisTerminals.palaistTerminali(cards);
+                    } else if (slepenaisKods != null) {
+                        JOptionPane.showMessageDialog(null, "Nepareizs slepenais kods!", "Kļūda!", JOptionPane.ERROR_MESSAGE);
+                    }
+                    break;
+                }
             }// switch "choice" - main menu
         }while (choice != 5 && choice != -1); // do...while{}
     }// main
