@@ -2,7 +2,7 @@
 
 Šis ir Java OOP projekts, kurā izveidota vienkārša bankas programma.
 
-![description]([https://site.com/image.png](https://i.pinimg.com/736x/7e/67/85/7e678560a059ce7125c173b5a36c3928.jpg))
+<img src="https://www.pngall.com/wp-content/uploads/2/Money-Transparent-Image.png" width="200">
 
 ## Programmas iespējas
 
