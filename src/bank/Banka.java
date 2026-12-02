@@ -10,8 +10,10 @@ public class Banka {
 	// ========== main ========== // 
     public static void main(String[] args) {
 
-        ArrayList<NorekinuKarte> cards = new ArrayList<>();
-        Random random = new Random();
+    	ArrayList<NorekinuKarte> cards = new ArrayList<>();
+    	Random random = new Random();
+
+    	Bankomats bankomats = new Bankomats();
 
         int choice, choiceKarte, jane;
 
