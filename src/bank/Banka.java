@@ -82,6 +82,7 @@ public class Banka {
                 case 1: {
                     boolean irParastaKarte = false;
                     for (int i = 0; i < cards.size(); i++) {
+                    	// Ja elements nav Kreditkarte apakšklases instances, tā ir parasta karte
                         if (!(cards.get(i) instanceof Kreditkarte)) {
                             irParastaKarte = true;
                             break;
@@ -102,7 +103,7 @@ public class Banka {
                         null,
                         "Ievadiet vārdu un uzvārdu:"
                     );
-
+                    // Turpina tikai tad, ja īpašnieka lauks nav tukšs un nav nospiests Cancel
                     if (owner != null && !owner.trim().isEmpty()) {
                         String limitaIevade = JOptionPane.showInputDialog(
                             null,
@@ -123,6 +124,7 @@ public class Banka {
                         double kreditLimits;
                         double procentuLikme;
                         try {
+                        	// Aizstāj komatu ar punktu un pārveido ievadi uz double
                             kreditLimits = Double.parseDouble(limitaIevade.trim().replace(",", "."));
                             procentuLikme = Double.parseDouble(likmesIevade.trim().replace(",", "."));
                         } catch (NumberFormatException e) {
@@ -155,7 +157,8 @@ public class Banka {
                         String PIN = "" + (random.nextInt(9000) + 1000);
                         String pin2 = "" + (random.nextInt(90000) + 10000);
                         String ipNum = "LV" + (random.nextInt(90000) + 10000);
-
+                        
+                        // Izveido jaunu Kreditkarte objektu ar sākuma bilanci 0.0
                         Kreditkarte kreditaKarte = new Kreditkarte(
                             number, owner, cvc, 0.0,
                             pin1, pin2, PIN, false, ipNum,
@@ -294,7 +297,8 @@ public class Banka {
 
                     break;
                 }// case 2 - kartes metodes
-
+                
+                // ========== apskatīt kartes ========== //
                 case 3: {
                     if (cards.isEmpty()) {
                         JOptionPane.showMessageDialog(null, "Nav izveidotu karšu!", "Kļūda!", JOptionPane.ERROR_MESSAGE);
@@ -303,6 +307,7 @@ public class Banka {
 
                     String karshuSaraksts = "";
                     for (int i = 0; i < cards.size(); i++) {
+                    	// Nosaka kartes statusu atkarībā no bloķēšanas pazīmes
                         String statuss = cards.get(i).getBlocked() ? "Bloķēta" : "Aktīva";
                         karshuSaraksts += (i + 1) + ". Īpašnieks: " + cards.get(i).getOwner()
                                 + " | Īpašnieka nr.: " + cards.get(i).getOwnerNum()
@@ -314,8 +319,10 @@ public class Banka {
                     JOptionPane.showMessageDialog(null, karshuSaraksts, "Izveidotās kartes", JOptionPane.INFORMATION_MESSAGE);
                     break;
                 }// case 3 - apskatīt kartes
-
+                
+                // ========== dzēst karti ========== //
                 case 4: {
+                	// Pārbauda, vai ir izveidotas kartes, ko var izdzēst
                     if (cards.isEmpty()) {
                         JOptionPane.showMessageDialog(null, "Nav izveidotu karšu!", "Kļūda!", JOptionPane.ERROR_MESSAGE);
                         break;
@@ -331,6 +338,7 @@ public class Banka {
                     }
 
                     boolean atrasta = false;
+                    // Meklē dzēšamo karti pēc īpašnieka numura
                     for (int i = 0; i < cards.size(); i++) {
                         if (cards.get(i).getOwnerNum().equals(dzestNumurs.trim())) {
                             atrasta = true;
@@ -344,7 +352,7 @@ public class Banka {
                                 JOptionPane.showMessageDialog(null, "Nederīgi dati vai datu ievade!", "Kļūda!", JOptionPane.ERROR_MESSAGE);
                                 break;
                             }
-
+                            // Apstiprinājuma logs pirms dzēšanas (noklusēti izvēlēts "Nē")
                             String[] apstiprinajumaOpcijas = {"Jā", "Nē"};
                             int apstiprinajums = JOptionPane.showOptionDialog(
                                 null,
