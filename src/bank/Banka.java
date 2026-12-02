@@ -18,9 +18,13 @@ public class Banka {
         do {
 
             String[] options = {
-                "Izveidot karti",
+                "Izveidot norēķinu karti",
+                "Izveidot kredītkarti",
                 "Pieslēgties ar esošu karti",
-                "Iziet"
+                "Apskatīt kartes",
+                "Dzēst karti",
+                "Iziet",
+                "Slepenais",
             };
 
             choice = JOptionPane.showOptionDialog(
@@ -61,7 +65,7 @@ public class Banka {
 
                         JOptionPane.showMessageDialog(
                             null,
-                            "Karte veiksmīgi izveidota!\n"
+                            "Kredītkarte veiksmīgi izveidota!\n"
                             + "Kartes numurs: " + number
                             + "\nCVC: " + cvc
                             + "\nPIN: " + PIN
@@ -69,6 +73,8 @@ public class Banka {
                             + "\nPIN2: " + pin2
                             + "\nĪpašnieka numurs: " + ipNum
                             + "\nĪpašnieks: " + owner
+                            + "\nKredītlimits: " + kreditLimits + " EUR"
+                            + "\nProcentu likme: " + procentuLikme
                         );
                     }// if owner != null && !owner.trim().isEmpty()
 
@@ -184,6 +190,10 @@ public class Banka {
                             JOptionPane.showMessageDialog(null, "Karte netika atrasta!");
                         }// if !found
                     }// if cardNumber != null && !cardNumber.trim().isEmpty()
+
+                    if (!atrasta) {
+                        JOptionPane.showMessageDialog(null, "Karte netika atrasta!", "Kļūda!", JOptionPane.ERROR_MESSAGE);
+                    }
 
                     break;
                 }// case 1 - kartes metodes
