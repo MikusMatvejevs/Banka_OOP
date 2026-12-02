@@ -1,6 +1,7 @@
 package bank;
 
 import java.util.Random;
+import java.util.regex.Pattern;
 import java.io.IOException;
 import java.util.ArrayList;
 import javax.swing.JOptionPane;
@@ -68,39 +69,45 @@ public class Banka {
             switch (choice) {
 
                 case 0: {
-                    String owner = JOptionPane.showInputDialog(
+                	String owner;
+                	
+                	do {
+                		owner = JOptionPane.showInputDialog(
+                				null,
+                				"Ievadiet vārdu un uzvārdu:"
+                				);
+            			if(owner == null)
+            				break;
+            			owner = owner.trim();
+                	} while(!Pattern.matches("^[\\p{L} ]+$", owner));
+
+                	if (owner == null) break;
+                	
+                    String number = "" + (random.nextInt(9) + 1);
+                    for (int i = 0; i < 15; i++) {
+                        number += random.nextInt(10);
+                    }// i < 16
+
+                    String cvc =  "" + (random.nextInt(900) + 100);
+                    String pin1 = "" + (random.nextInt(9000) + 1000);
+                    String PIN = "" +  (random.nextInt(9000) + 1000);
+                    String pin2 = "" + (random.nextInt(90000) + 10000);
+                    String ipNum = "LV" + (random.nextInt(90000) + 10000);
+                    NorekinuKarte card = new NorekinuKarte(number, owner, cvc, 0.0, pin1, pin2, PIN, false, ipNum);
+                    
+                    cards.add(card);
+
+                    JOptionPane.showMessageDialog(
                         null,
-                        "Ievadiet vārdu un uzvārdu:"
+                        "Karte veiksmīgi izveidota!\n"
+                        + "Kartes numurs: " + number
+                        + "\nCVC: " + cvc
+                        + "\nPIN: " + PIN
+                        + "\nPIN1: " + pin1
+                        + "\nPIN2: " + pin2
+                        + "\nĪpašnieka numurs: " + ipNum
+                        + "\nĪpašnieks: " + owner
                     );
-
-                    if (owner != null && !owner.trim().isEmpty()) {
-
-                        String number = "" + (random.nextInt(9) + 1);
-                        for (int i = 0; i < 15; i++) {
-                            number += random.nextInt(10);
-                        }// i < 16
-
-                        String cvc =  "" + (random.nextInt(900) + 100);
-                        String pin1 = "" + (random.nextInt(9000) + 1000);
-                        String PIN = "" +  (random.nextInt(9000) + 1000);
-                        String pin2 = "" + (random.nextInt(90000) + 10000);
-                        String ipNum = "LV" + (random.nextInt(90000) + 10000);
-                        NorekinuKarte card = new NorekinuKarte(number, owner, cvc, 0.0, pin1, pin2, PIN, false, ipNum);
-                        
-                        cards.add(card);
-
-                        JOptionPane.showMessageDialog(
-                            null,
-                            "Karte veiksmīgi izveidota!\n"
-                            + "Kartes numurs: " + number
-                            + "\nCVC: " + cvc
-                            + "\nPIN: " + PIN
-                            + "\nPIN1: " + pin1
-                            + "\nPIN2: " + pin2
-                            + "\nĪpašnieka numurs: " + ipNum
-                            + "\nĪpašnieks: " + owner
-                        );
-                    }// if owner != null && !owner.trim().isEmpty()
 
                     break;
                 }// case 0 - izveidot jaunu karti
