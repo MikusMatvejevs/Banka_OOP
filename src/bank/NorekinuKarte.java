@@ -27,8 +27,6 @@ public class NorekinuKarte {
 	    this.bloketa = bloketa;
 	    this.ownerNum = ownerNum;
 	 }// NorekinuKarte konstruktors
-	
-	 
 	 
 	 //get metodes
 	 // ========== getNumber ========== // - Atgriež numuru
@@ -72,117 +70,117 @@ public class NorekinuKarte {
 	}// getBlocked	
 	 
 	// ========== getOwnerNum ========== // - Atgriež īpašnieka numuru
-		public String getOwnerNum() {
-			   return ownerNum;
-		}// getOwnerNum	
-	 
-		// ========== Set metodes ========== //
+	public String getOwnerNum() {
+		   return ownerNum;
+	}// getOwnerNum	
+ 
+	// ========== Set metodes ========== //
 
-		public void setNumber(String number) {
-		    this.number = number;
-		}
+	public void setNumber(String number) {
+	    this.number = number;
+	}
 
-		public void setOwner(String owner) {
-		    this.owner = owner;
-		}
+	public void setOwner(String owner) {
+	    this.owner = owner;
+	}
 
-		public void setCVC(String cvc) {
-		    this.cvc = cvc;
-		}
+	public void setCVC(String cvc) {
+	    this.cvc = cvc;
+	}
 
-		public void setBalance(double balance) {
-		    if (Double.isFinite(balance) && balance >= 0) {
-		        this.balance = balance;
-		    }
-		}
+	public void setBalance(double balance) {
+	    if (Double.isFinite(balance) && balance >= 0) {
+	        this.balance = balance;
+	    }
+	}
 
-		public void setPIN1(String PIN1) {
-		    this.PIN1 = PIN1;
-		}
+	public void setPIN1(String PIN1) {
+	    this.PIN1 = PIN1;
+	}
 
-		public void setPIN2(String PIN2) {
-		    this.PIN2 = PIN2;
-		}
+	public void setPIN2(String PIN2) {
+	    this.PIN2 = PIN2;
+	}
 
-		public void setPinKarte(String pinKarte) {
-		    this.pinKarte = pinKarte;
-		}
+	public void setPinKarte(String pinKarte) {
+	    this.pinKarte = pinKarte;
+	}
 
-		public void setBlocked(boolean bloketa) {
-		    this.bloketa = bloketa;
-		}
+	public void setBlocked(boolean bloketa) {
+	    this.bloketa = bloketa;
+	}
 
-		public void setOwnerNum(String ownerNum) {
-		    this.ownerNum = ownerNum;
-		}
+	public void setOwnerNum(String ownerNum) {
+	    this.ownerNum = ownerNum;
+	}
 		
 	// kartes metodes 
 		
-		// ========== depositMoney ========== // - Naudas iemaksa
-		public void depositMoney(double amount) {
+	// ========== depositMoney ========== // - Naudas iemaksa
+	public void depositMoney(double amount) {
 
-		    if (bloketa) {
-		        JOptionPane.showMessageDialog(
-		            null,
-		            "Karte ir nobloķēta!",
-		            "Kļūda!",
-		            JOptionPane.ERROR_MESSAGE
-		        );
-		        return;
-		    }
+	    if (bloketa) {
+	        JOptionPane.showMessageDialog(
+	            null,
+	            "Karte ir nobloķēta!",
+	            "Kļūda!",
+	            JOptionPane.ERROR_MESSAGE
+	        );
+	        return;
+	    }
 
-		    if (Double.isFinite(amount) && amount > 0) {
-		        balance += amount;
-		    } else {
-		        JOptionPane.showMessageDialog(
-		            null,
-		            "Nederīga summa!",
-		            "Kļūda!",
-		            JOptionPane.ERROR_MESSAGE
-		        );
-		    }
+	    if (Double.isFinite(amount) && amount > 0) {
+	        balance += amount;
+	    } else {
+	        JOptionPane.showMessageDialog(
+	            null,
+	            "Nederīga summa!",
+	            "Kļūda!",
+	            JOptionPane.ERROR_MESSAGE
+	        );
+	    }
 
-		}// depositMoney
+	}// depositMoney
 	 
-		// ========== withdrawMoney ========== // - Naudas izmaksa
-		public boolean withdrawMoney(double amount) {
+	// ========== withdrawMoney ========== // - Naudas izmaksa
+	public boolean withdrawMoney(double amount) {
 
-		    if (bloketa) {
-		        JOptionPane.showMessageDialog(
-		            null,
-		            "Karte ir nobloķēta!",
-		            "Kļūda!",
-		            JOptionPane.ERROR_MESSAGE
-		        );
-		        return false;
-		    }
+	    if (bloketa) {
+	        JOptionPane.showMessageDialog(
+	            null,
+	            "Karte ir nobloķēta!",
+	            "Kļūda!",
+	            JOptionPane.ERROR_MESSAGE
+	        );
+	        return false;
+	    }
 
-		    if (!Double.isFinite(amount) || amount <= 0) {
-		        JOptionPane.showMessageDialog(
-		            null,
-		            "Nederīga summa!",
-		            "Kļūda!",
-		            JOptionPane.ERROR_MESSAGE
-		        );
-		        return false;
-		    }
+	    if (!Double.isFinite(amount) || amount <= 0) {
+	        JOptionPane.showMessageDialog(
+	            null,
+	            "Nederīga summa!",
+	            "Kļūda!",
+	            JOptionPane.ERROR_MESSAGE
+	        );
+	        return false;
+	    }
 
-		    if (amount <= balance) {
-		        balance -= amount;
-		        return true;
-		    }
+	    if (amount <= balance) {
+	        balance -= amount;
+	        return true;
+	    }
 
-		    JOptionPane.showMessageDialog(
-		        null,
-		        "Nevar izpildīt operāciju naudas pietrūkšanas dēļ!",
-		        "Kļūda!",
-		        JOptionPane.ERROR_MESSAGE
-		    );
+	    JOptionPane.showMessageDialog(
+	        null,
+	        "Nevar izpildīt operāciju naudas pietrūkšanas dēļ!",
+	        "Kļūda!",
+	        JOptionPane.ERROR_MESSAGE
+	    );
 
-		    return false;
+	    return false;
 
-		}// withdrawMoney
-	
+	}// withdrawMoney
+
 	
 	// ========== cardBlock ========== // - Nobloķe kartu
 		 public boolean cardBlock() {
