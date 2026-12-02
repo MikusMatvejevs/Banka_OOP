@@ -17,19 +17,19 @@
 
 ## Programmas klases
 
-**Banka** – galvenā klase, kurā atrodas programmas izvēlne un galvenās darbības.
+**Banka** - galvenā klase, kurā atrodas programmas izvēlne un galvenās darbības.
 
-**Bankomats** – klase, kas paredzēta naudas iemaksai un izņemšanai.
+**Bankomats** - klase, kas paredzēta naudas iemaksai un izņemšanai.
 
-**NorekinuKarte** – klase, kurā glabājas kartes informācija un atrodas galvenās kartes metodes.
+**NorekinuKarte** - klase, kurā glabājas kartes informācija un atrodas galvenās kartes metodes.
 
-**Kreditkarte** – manto `NorekinuKarte` klasi. Tai papildus ir kredītlimits un procentu likme.
+**Kreditkarte** - manto `NorekinuKarte` klasi. Tai papildus ir kredītlimits un procentu likme.
 
-**KarsuDatne** – klase, kas saglabā un ielādē karšu datus no teksta datnes.
+**KarsuDatne** - klase, kas saglabā un ielādē karšu datus no teksta datnes.
 
-**Sifresana** – klase, kurā izmantota Cēzara šifrēšana ar simbolu nobīdi par 3.
+**Sifresana** - klase, kurā izmantota Cēzara šifrēšana ar simbolu nobīdi par 3.
 
-**SlepenaisTerminals** – papildu klase ar slepeno izvēlni.
+**SlepenaisTerminals** - papildu klase ar slepeno izvēlni.
 
 ## Datu saglabāšana
 
