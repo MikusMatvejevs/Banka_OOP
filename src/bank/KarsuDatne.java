@@ -11,7 +11,7 @@ import java.util.ArrayList;
 
 public class KarsuDatne {
 
-    // ========== Saglabāt kredītkartes ========== //
+    // ========== Saglabāt kartes ========== //
     public void saglabat(ArrayList<NorekinuKarte> cards,
                          Sifresana sifresana) throws IOException {
 
@@ -21,14 +21,17 @@ public class KarsuDatne {
 
         for (int i = 0; i < cards.size(); i++) {
 
-            // Pārbauda, vai karte ir kredītkarte
-            if (cards.get(i) instanceof Kreditkarte) {
+            NorekinuKarte card = cards.get(i);
 
-                Kreditkarte kk = (Kreditkarte) cards.get(i);
+            String dati = "";
 
-                // Apvieno visus kredītkartes datus vienā rindā
-                String dati =
-                    kk.getNumber() + ";"
+            // Pārbauda kartes tipu
+            if (card instanceof Kreditkarte) {
+
+                Kreditkarte kk = (Kreditkarte) card;
+
+                dati = "K;"
+                    + kk.getNumber() + ";"
                     + kk.getOwner() + ";"
                     + kk.getCVC() + ";"
                     + kk.getBalance() + ";"
@@ -40,13 +43,26 @@ public class KarsuDatne {
                     + kk.getKreditLimits() + ";"
                     + kk.getProcentuLikme();
 
-                // Šifrē kredītkartes datus
-                String sifretiDati = sifresana.sifret(dati);
+            } else {
 
-                // Ieraksta šifrētos datus teksta datnē
-                rakstitajs.write(sifretiDati);
-                rakstitajs.newLine();
+                dati = "N;"
+                    + card.getNumber() + ";"
+                    + card.getOwner() + ";"
+                    + card.getCVC() + ";"
+                    + card.getBalance() + ";"
+                    + card.getPIN1() + ";"
+                    + card.getPIN2() + ";"
+                    + card.getpinKarte() + ";"
+                    + card.getBlocked() + ";"
+                    + card.getOwnerNum();
             }
+
+            // Šifrē kartes datus
+            String sifretiDati = sifresana.sifret(dati);
+
+            // Ieraksta datnē
+            rakstitajs.write(sifretiDati);
+            rakstitajs.newLine();
         }
 
         rakstitajs.close();
@@ -54,7 +70,7 @@ public class KarsuDatne {
     }// saglabat
 
 
-    // ========== Ielādēt kredītkartes ========== //
+    // ========== Ielādēt kartes ========== //
     public ArrayList<NorekinuKarte> ieladet(
             Sifresana sifresana) throws IOException {
 
@@ -62,7 +78,6 @@ public class KarsuDatne {
 
         File fails = new File("kreditkartes.txt");
 
-        // Ja datne neeksistē, atgriež tukšu sarakstu
         if (!fails.exists()) {
             return cards;
         }
@@ -79,33 +94,79 @@ public class KarsuDatne {
                 continue;
             }
 
-            // Atšifrē nolasīto rindu
+            // Atšifrē datus
             String dati = sifresana.atsifret(rinda);
 
-            // Sadala datus pa atribūtiem
             String[] lauki = dati.split(";", -1);
 
-            if (lauki.length != 11) {
-                lasitajs.close();
-                throw new IOException("Nederīgi kredītkartes dati!");
+            // ========== Jauna kredītkarte ========== //
+            if (lauki[0].equals("K") && lauki.length == 12) {
+
+                Kreditkarte kk = new Kreditkarte(
+                    lauki[1],
+                    lauki[2],
+                    lauki[3],
+                    Double.parseDouble(lauki[4]),
+                    lauki[5],
+                    lauki[6],
+                    lauki[7],
+                    Boolean.parseBoolean(lauki[8]),
+                    lauki[9],
+                    Double.parseDouble(lauki[10]),
+                    Double.parseDouble(lauki[11])
+                );
+
+                cards.add(kk);
+
             }
 
-            // Izveido kredītkarti no nolasītajiem datiem
-            Kreditkarte kk = new Kreditkarte(
-                lauki[0],
-                lauki[1],
-                lauki[2],
-                Double.parseDouble(lauki[3]),
-                lauki[4],
-                lauki[5],
-                lauki[6],
-                Boolean.parseBoolean(lauki[7]),
-                lauki[8],
-                Double.parseDouble(lauki[9]),
-                Double.parseDouble(lauki[10])
-            );
+            // ========== Jauna norēķinu karte ========== //
+            else if (lauki[0].equals("N") && lauki.length == 10) {
 
-            cards.add(kk);
+                NorekinuKarte card = new NorekinuKarte(
+                    lauki[1],
+                    lauki[2],
+                    lauki[3],
+                    Double.parseDouble(lauki[4]),
+                    lauki[5],
+                    lauki[6],
+                    lauki[7],
+                    Boolean.parseBoolean(lauki[8]),
+                    lauki[9]
+                );
+
+                cards.add(card);
+            }
+
+            // ========== Vecā datnes formāta kredītkarte ========== //
+            else if (lauki.length == 11) {
+
+                Kreditkarte kk = new Kreditkarte(
+                    lauki[0],
+                    lauki[1],
+                    lauki[2],
+                    Double.parseDouble(lauki[3]),
+                    lauki[4],
+                    lauki[5],
+                    lauki[6],
+                    Boolean.parseBoolean(lauki[7]),
+                    lauki[8],
+                    Double.parseDouble(lauki[9]),
+                    Double.parseDouble(lauki[10])
+                );
+
+                cards.add(kk);
+
+            }
+
+            else {
+
+                lasitajs.close();
+
+                throw new IOException(
+                    "Nederīgi kartes dati datnē!"
+                );
+            }
         }
 
         lasitajs.close();
