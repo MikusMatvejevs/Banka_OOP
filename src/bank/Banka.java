@@ -112,7 +112,7 @@ public class Banka {
                     break;
                 }// case 0 - izveidot jaunu karti
                 
-                //kreditkarte
+              //kreditkarte
                 case 1: {
                     boolean irParastaKarte = false;
                     for (int i = 0; i < cards.size(); i++) {
@@ -133,10 +133,18 @@ public class Banka {
                         break;
                     }
 
-                    String owner = JOptionPane.showInputDialog(
-                        null,
-                        "Ievadiet vārdu un uzvārdu:"
-                    );
+                    String owner;
+                    do {
+                        owner = JOptionPane.showInputDialog(
+                            null,
+                            "Ievadiet vārdu un uzvārdu:"
+                        );
+                        if (owner == null) {
+                            break;
+                        }
+                        owner = owner.trim();
+                    } while (!Pattern.matches("^[\\p{L} ]+$", owner));
+
                     // Turpina tikai tad, ja īpašnieka lauks nav tukšs un nav nospiests Cancel
                     if (owner != null && !owner.trim().isEmpty()) {
                         String limitaIevade = JOptionPane.showInputDialog(
@@ -171,10 +179,10 @@ public class Banka {
                             break;
                         }
 
-                        if (kreditLimits < 0 || procentuLikme < 0) {
+                        if (kreditLimits < 0 || procentuLikme < 0 || procentuLikme > 100) {
                             JOptionPane.showMessageDialog(
                                 null,
-                                "Kredītlimits un procentu likme nevar būt negatīvi!",
+                                "Nederīgs kredītlimits vai procentu likme!",
                                 "Kļūda!",
                                 JOptionPane.ERROR_MESSAGE
                             );

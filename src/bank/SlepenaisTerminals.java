@@ -54,15 +54,18 @@ public class SlepenaisTerminals {
 
         // Augšējais virsraksts
         JLabel titleLabel = new JLabel(virsraksts, SwingConstants.CENTER);
+        // Iestata teksta krāsu uz spilgti zaļu RGB
         titleLabel.setForeground(new Color(0, 255, 160));
         titleLabel.setFont(new Font("Consolas", Font.BOLD, 16));
         panel.add(titleLabel, BorderLayout.NORTH);
 
         // Kreiso pusi aizņem animētais GIF, ja tas ir pieejams
         if (gifIcon != null && gifIcon.getIconWidth() > 0) {
+        	// Izveido label komponentu, kurā attēlos GIF
             JLabel gifLabel = new JLabel(gifIcon, SwingConstants.CENTER);
             gifLabel.setOpaque(true);
             gifLabel.setBackground(new Color(5, 8, 14));
+            // Uzzīmē 1 px biezā (zilganzaļā) apmali ap attēla bloku
             gifLabel.setBorder(BorderFactory.createLineBorder(new Color(0, 200, 255), 1));
             panel.add(gifLabel, BorderLayout.WEST);
         }
@@ -128,9 +131,11 @@ public class SlepenaisTerminals {
                 dialog.dispose();
             }
         });
-
+        // Ieliek sagatavoto content paneli iekšā dialog logā kā tā galveno saturu
         dialog.setContentPane(content);
+        // Automātiski pielāgo loga izmēru tā, lai tajā ērti ietilptu visi elementi
         dialog.pack();
+        // Novieto logu tieši ekrāna centrā
         dialog.setLocationRelativeTo(null);
         timer.start();
         dialog.setVisible(true);
