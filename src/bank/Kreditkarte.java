@@ -3,25 +3,27 @@ package bank;
 import javax.swing.JOptionPane;
 
 public class Kreditkarte extends NorekinuKarte {
-	// ========== Atributi ========== //
+	private static final long serialVersionUID = 1L;
+
+	// ========== Atributi (katrai kartei savs limits) ========== //
 	private double kreditLimits;
 	private double procentuLikme; // piemēram, 0.15 (15%)
 
-	// ========== Kreditkartes konstruktors ========== //
+	// ========== Konstruktori ========== //
+	public Kreditkarte() {
+		super();
+	}// tukšais konstruktors
+
 	public Kreditkarte(String number, String owner, String cvc, double balance,
 			String PIN1, String PIN2, String pinKarte, boolean bloketa, String ownerNum,
 			double kreditLimits, double procentuLikme) {
-
-		// Padod virsklases NorekinuKarte mainīgos konstruktoram
-		super(number, owner, cvc, balance, PIN1, PIN2, pinKarte, bloketa, ownerNum);
+		super(number, owner, cvc, balance, PIN1, PIN2, pinKarte, bloketa, ownerNum, "refuel");
 		this.kreditLimits = kreditLimits;
 		this.procentuLikme = procentuLikme;
 	}// Kreditkarte konstruktors
 
 	// ========== Get un Set metodes ========== //
-	public double getKreditLimits() {
-		return kreditLimits;
-	}// getKreditLimits
+	public double getKreditLimits() { return kreditLimits; }
 
 	public void setKreditLimits(double kreditLimits) {
 		if (kreditLimits >= 0) {
@@ -29,9 +31,7 @@ public class Kreditkarte extends NorekinuKarte {
 		}
 	}// setKreditLimits
 
-	public double getProcentuLikme() {
-		return procentuLikme;
-	}// getProcentuLikme
+	public double getProcentuLikme() { return procentuLikme; }
 
 	public void setProcentuLikme(double procentuLikme) {
 		if (procentuLikme >= 0) {
@@ -40,13 +40,10 @@ public class Kreditkarte extends NorekinuKarte {
 	}// setProcentuLikme
 
 	// ========== Kredītkartes metodes ========== //
-
-	// Atgriež kopējo pieejamo summu (savs atlikums + kredītlimits)
 	public double getKopejaisAtlikums() {
 		return getBalance() + kreditLimits;
 	}// getKopejaisAtlikums
 
-	// Pirkums vai naudas izmaksa no kredīta (ja nepietiek parastā atlikuma)
 	public boolean izmantotKreditu(double summa) {
 		if (getBlocked()) {
 			JOptionPane.showMessageDialog(null, "Karte ir nobloķēta!", "Kļūda!", JOptionPane.ERROR_MESSAGE);
@@ -72,7 +69,6 @@ public class Kreditkarte extends NorekinuKarte {
 		return false;
 	}// izmantotKreditu
 
-	// Aprēķina procentus par iztērēto kredītu
 	public double aprekinatProcentus(double sakotnejaisLimits) {
 		double izteretaisKredits = sakotnejaisLimits - kreditLimits;
 		if (izteretaisKredits > 0) {
@@ -81,4 +77,12 @@ public class Kreditkarte extends NorekinuKarte {
 		return 0.0;
 	}// aprekinatProcentus
 
+	// ========== showKreditKarte (tagad objekta metode) ========== //
+	public void showKreditKarte() {
+		JOptionPane.showMessageDialog(null,
+				getKartesInfo()
+				+ "\nKredītlimits: " + kreditLimits + " EUR"
+				+ "\nProcentu likme: " + procentuLikme,
+				"Karte veiksmīgi izveidota!", JOptionPane.PLAIN_MESSAGE, getImage());
+	}// showKreditKarte
 }// class
