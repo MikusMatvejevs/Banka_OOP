@@ -1,22 +1,27 @@
 package bank;
 
+import java.awt.Image;
+import java.net.URL;
+import java.util.Random;
+
+import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 
 public class NorekinuKarte {
 	// ========== Attributes ========== //
-	 private String number;
-	 private String owner;
-	 private String cvc;
-	 private double balance;
-	 private String PIN1;
-	 private String PIN2;
-	 private String pinKarte;
-	 private boolean bloketa = false;
-	 private String ownerNum;
-	 
+	 public static String number;
+	 public static String owner;
+	 public static String cvc;
+	 public double balance;
+	 public static String PIN1;
+	 public static String PIN2;
+	 public static String pinKarte;
+	 public boolean bloketa = false;
+	 public static String ownerNum;
+	 public static ImageIcon image;
 	 
 	 // ========== NorekinuKarte konstruktors ========== //
-	 public NorekinuKarte(String number, String owner, String cvc, double balance, String PIN1, String PIN2, String pinKarte, boolean bloketa, String ownerNum) {
+	 public NorekinuKarte(String number, String owner, String cvc, double balance, String PIN1, String PIN2, String pinKarte, boolean bloketa, String ownerNum, String way) {
 	    this.number = number;
 	    this.owner = owner;
 	    this.cvc = cvc;
@@ -26,6 +31,7 @@ public class NorekinuKarte {
 	    this.pinKarte = pinKarte;
 	    this.bloketa = bloketa;
 	    this.ownerNum = ownerNum;
+	    image = makeAnImage(way);
 	 }// NorekinuKarte konstruktors
 	
 	 
@@ -99,5 +105,36 @@ public class NorekinuKarte {
 	// ========== cardBlock ========== // - Nobloķe kartu
 		 public boolean cardBlock() {
 			 return bloketa = true;
-		}// cardBlock
+	}// cardBlock
+		 
+		 
+		 // ========== makeAnImage ========== // 
+		 public ImageIcon makeAnImage(String way) {
+				if(!way.endsWith(".jpg")) {
+					way += ".jpg";
+				}
+				URL Resource = getClass().getResource("/image/" + way);
+				if(Resource != null) {
+					return new ImageIcon(new ImageIcon(Resource).getImage().getScaledInstance(100, 100, Image.SCALE_SMOOTH));
+				} else {
+					JOptionPane.showMessageDialog(null, "Can not find any images: " + way, "Warning", JOptionPane.WARNING_MESSAGE);
+					return null;
+				}
+			}// makeAnImage	 
+		 
+		 
+		 // ========== showNorekinuKarte ========== //
+		 public static void showNorekinuKarte() {
+			 JOptionPane.showMessageDialog(
+                     null,
+                     "Kartes numurs: " + number
+                     + "\nCVC: " + cvc
+                     + "\nPIN: " + pinKarte
+                     + "\nPIN1: " + PIN1
+                     + "\nPIN2: " + PIN2
+                     + "\nĪpašnieka numurs: " + ownerNum
+                     + "\nĪpašnieks: " + owner
+                     ,"Karte veiksmīgi izveidota!",JOptionPane.PLAIN_MESSAGE, image
+                 );
+		 }// showNorekinuKarte
 }// class
