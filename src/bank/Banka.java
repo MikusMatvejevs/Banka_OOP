@@ -69,17 +69,8 @@ public class Banka {
             switch (choice) {
 
                 case 0: {
-                	String owner;
+                	String owner = virknesParbaude("Ievadiet savu vārdu un uzvārdu: ");
                 	
-                	do {
-                		owner = JOptionPane.showInputDialog(
-                				null,
-                				"Ievadiet vārdu un uzvārdu:"
-                				);
-            			if(owner == null)
-            				break;
-            			owner = owner.trim();
-                	} while(!Pattern.matches("^[\\p{L} ]+$", owner));
 
                 	if (owner == null) break;
                 	
@@ -133,12 +124,9 @@ public class Banka {
                         break;
                     }
 
-                    String owner;
+                    String owner = virknesParbaude("Ievadiet savu vārdu un uzvārdu: ");
                     do {
-                        owner = JOptionPane.showInputDialog(
-                            null,
-                            "Ievadiet vārdu un uzvārdu:"
-                        );
+                        
                         if (owner == null) {
                             break;
                         }
@@ -228,10 +216,7 @@ public class Banka {
                 }// case 1 - izveidot kredītkarti
                 
                 case 2: {
-                	String cardNumber = JOptionPane.showInputDialog(
-	        		    null,
-	        		    "Ievadiet īpašnieka numuru (piem., LV12345):"
-                	);
+                	String cardNumber =virknesParbaude2("Ievadiet savu lietotāja numuru: ");
 
                     if (cardNumber != null && !cardNumber.trim().isEmpty()) {
                     	boolean found = false;
@@ -244,7 +229,7 @@ public class Banka {
                                 	break;
                                 }// if !cards.get(i).getBlocked() - ja nobloķeta
                                 
-                                String cardPIN1 = JOptionPane.showInputDialog(null, "Ievadiet PIN1:");
+                                String cardPIN1 = virknesParbaude3("Ievadiet PIN1:");
                             	if(cardPIN1 == null) {
                             		break;
                                 }// if cardPIN2 == null (cancel)
@@ -423,10 +408,7 @@ public class Banka {
 								        // ========== Apskatīt PIN kodu ========== //
 								        case 3: {
 								
-								            String cardPIN2 = JOptionPane.showInputDialog(
-								                null,
-								                "Ievadiet savas kartes PIN2:"
-								            );
+								            String cardPIN2 = virknesParbaude4("Ievadiet PIN2:");
 								
 								            if (cardPIN2 == null) {
 								                break;
@@ -456,10 +438,7 @@ public class Banka {
 								        // ========== Bloķēt karti ========== //
 								        case 4: {
 								
-								            String cardPIN2 = JOptionPane.showInputDialog(
-								                null,
-								                "Ievadiet savas kartes PIN2:"
-								            );
+								        	 String cardPIN2 = virknesParbaude4("Ievadiet PIN2:");
 								
 								            if (cardPIN2 == null) {
 								                break;
@@ -651,4 +630,77 @@ public class Banka {
 
         }while (choice != 5 && choice != -1); // do...while{}
     }// main
+    
+ // ========== virknesParbaude4 ========== // - parbauda PIN2
+    static String virknesParbaude4(String notification){
+    	String virkne;
+    	
+    	do{
+    	
+    	virkne = JOptionPane.showInputDialog(notification);
+    	
+    	if(virkne == null || virkne.length() < 3){
+    	return null;
+    	} else {
+    	virkne = virkne.trim();
+    	}
+    	
+    	}while(!Pattern.matches("^\\d{5}$", virkne));
+    	return virkne;
+    	}// virknesParbaude4
+    
+ // ========== virknesParbaude4 ========== // - parbauda PIN2
+    static String virknesParbaude(String notification){
+    	String virkne;
+    	
+    	do{
+    	
+    	virkne = JOptionPane.showInputDialog(notification);
+    	
+    	if(virkne == null || virkne.length() < 3){
+    	return null;
+    	} else {
+    	virkne = virkne.trim();
+    	}
+    	
+    	}while(!Pattern.matches("^[\\p{L} ]+$", virkne));
+    	return virkne;
+    	}// virknesParbaude4
+    
+    
+    
+    
+    static String virknesParbaude2(String notification){
+    	String virkne;
+    	
+    	do{
+    	
+    	virkne = JOptionPane.showInputDialog(notification);
+    	
+    	if(virkne == null || virkne.length() < 3){
+    	return null;
+    	} else {
+    	virkne = virkne.trim();
+    	}
+    	
+    	}while(!Pattern.matches("^LV\\d{5}$", virkne));
+    	return virkne;
+    	}// virknesParbaude4
+    static String virknesParbaude3(String notification){
+    	String virkne;
+    	
+    	do{
+    	
+    	virkne = JOptionPane.showInputDialog(notification);
+    	
+    	if(virkne == null || virkne.length() < 3){
+    	return null;
+    	} else {
+    	virkne = virkne.trim();
+    	}
+    	
+    	}while(!Pattern.matches("^\\d{4}$", virkne));
+    	return virkne;
+    	}// virknesParbaude4
+    
   }// class
